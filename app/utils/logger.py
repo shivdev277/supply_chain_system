@@ -1,0 +1,20 @@
+"""
+Centralised logger factory.
+All modules obtain loggers via get_logger(__name__) for consistent formatting.
+"""
+
+import logging
+import sys
+
+
+LOG_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+
+
+def get_logger(name: str) -> logging.Logger:
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        handler = logging.StreamHandler(sys.stdout)
+        handler.setFormatter(logging.Formatter(LOG_FORMAT))
+        logger.addHandler(handler)
+    logger.setLevel(logging.INFO)
+    return logger
